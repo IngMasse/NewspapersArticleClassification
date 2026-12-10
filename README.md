@@ -14,7 +14,18 @@ count as much as the majority ones.
 | 5 | General News |
 | 6 | Health |
 
-**Result:** macro-F1 **0.691** on the internal validation split, **0.702** on the public leaderboard.
+## Results
+
+Macro-F1 on the internal validation split (16,000 articles, stratified 20%):
+
+| model | notebook | validation macro-F1 |
+|---|---|---|
+| **Weighted kNN** (final submission) | `03_knn_classification` | **0.691** (public leaderboard: **0.702**) |
+| MLP on TF-IDF + SVD + metadata | `02_preprocessing` (alternative models) | 0.701 |
+| LinearSVC on word + char n-grams (C = 0.1) | `02_preprocessing` (alternative models) | 0.647 |
+
+The MLP has a slightly higher validation score, but its epoch count is chosen by early stopping on the same
+validation set, so that number is a bit optimistic. Only the kNN was submitted to the leaderboard.
 
 ## Approach
 
@@ -68,4 +79,4 @@ pip install -r requirements.txt
      (the *Alternative models* section at the end is optional and needs `torch`);
    - `03_knn_classification.ipynb` writes `results/predictions.csv` (`Id`, `Predicted`).
 
-Running the kNN notebook takes about a minute on a laptop CPU.
+On a 2-core CPU, preprocessing takes about 1 minute, the alternative models about 9 minutes (mostly the SVC tuning), and the kNN notebook about 1 minute.
