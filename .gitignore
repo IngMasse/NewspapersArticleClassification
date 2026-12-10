@@ -1,0 +1,22 @@
+# Data and outputs (datasets are not redistributable / too large)
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

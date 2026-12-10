@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+tqdm
+beautifulsoup4
+lxml
+ftfy
+nltk
+jupyter
+# optional: only for the MLP experiment in 02_preprocessing.ipynb
+# torch
